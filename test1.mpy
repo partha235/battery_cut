@@ -1,0 +1,19 @@
+from machine import Pin,ADC
+from utime import sleep,sleep_ms 
+
+sen=ADC(Pin(32))
+r1=Pin(15,Pin.OUT)
+r2=Pin(2,Pin.OUT)
+
+while True:
+    r1.value(1)
+    r2.value(1)
+    sr=sen.read()
+    print(sr)
+
+    if sr>=500:
+        r1.value(0)
+        r2.value(0)
+        sleep(2)       
+
+    sleep_ms(200)
